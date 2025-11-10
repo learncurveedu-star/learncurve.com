@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learncurve Computer Education & Design Institute</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Learncurve</span>
+                <span class="logo-accent">.</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="grid-pattern"></div>
+            <div class="geometric-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="background-gears">
+                <div class="bg-gear bg-gear-1"><i class="fas fa-cog"></i></div>
+                <div class="bg-gear bg-gear-2"><i class="fas fa-cog"></i></div>
+                <div class="bg-gear bg-gear-3"><i class="fas fa-cog"></i></div>
+                <div class="bg-gear bg-gear-4"><i class="fas fa-cog"></i></div>
+                <div class="bg-gear bg-gear-5"><i class="fas fa-cog"></i></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Excellence in Tech Education</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line title-small">Shape Your Future with</span>
+                <span class="title-line highlight">Learncurve</span>
+            </h1>
+            <p class="hero-subtitle">
+                Empowering minds through cutting-edge computer education, mechanical design, and programming excellence
+            </p>
+            <div class="hero-buttons">
+                <a href="courses.html" class="btn btn-primary">Explore Courses</a>
+                <a href="#contact" class="btn btn-secondary">Get Started</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-text">Scroll Down</div>
+            <div class="scroll-line">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="background-gears-section">
+            <div class="bg-gear bg-gear-6"><i class="fas fa-cog"></i></div>
+            <div class="bg-gear bg-gear-7"><i class="fas fa-cog"></i></div>
+            <div class="bg-gear bg-gear-8"><i class="fas fa-cog"></i></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Programs</span>
+                <h2 class="section-title">Choose Your Learning Path</h2>
+                <p class="section-description">Comprehensive courses designed for every skill level</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Beginner Courses -->
+                <a href="beginner-courses.html" class="course-card-link">
+                    <div class="course-card">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 class="card-title">Beginner Courses</h3>
+                        <p class="card-description">Start your journey with fundamentals of computing, basic design principles, and introductory programming concepts.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check"></i> Computer Fundamentals</li>
+                            <li><i class="fas fa-check"></i> Basic Programming</li>
+                            <li><i class="fas fa-check"></i> Introduction to Design</li>
+                            <li><i class="fas fa-check"></i> Digital Literacy</li>
+                        </ul>
+                        <div class="card-link">Explore Courses <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <!-- Mechanical Design Courses -->
+                <a href="mechanical-courses.html" class="course-card-link">
+                    <div class="course-card featured">
+                        <div class="card-glow"></div>
+                        <div class="card-badge">Popular</div>
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="card-title">Mechanical Design Courses</h3>
+                        <p class="card-description">Master CAD software, 3D modeling, engineering principles, and bring your mechanical designs to life.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check"></i> AutoCAD & SolidWorks</li>
+                            <li><i class="fas fa-check"></i> 3D Modeling & Rendering</li>
+                            <li><i class="fas fa-check"></i> Product Design</li>
+                            <li><i class="fas fa-check"></i> Technical Drawing</li>
+                        </ul>
+                        <div class="card-link">Explore Courses <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <!-- IT Programming Courses -->
+                <a href="programming-courses.html" class="course-card-link">
+                    <div class="course-card">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="card-title">IT Programming Courses</h3>
+                        <p class="card-description">Learn modern programming languages, web development, software engineering, and build real-world applications.</p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check"></i> Web Development</li>
+                            <li><i class="fas fa-check"></i> Python & Java</li>
+                            <li><i class="fas fa-check"></i> Database Management</li>
+                            <li><i class="fas fa-check"></i> Software Engineering</li>
+                        </ul>
+                        <div class="card-link">Explore Courses <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="projects-content">
+                <div class="projects-text">
+                    <span class="section-badge">Our Work</span>
+                    <h2 class="section-title">Student Projects & Achievements</h2>
+                    <p class="section-description">
+                        Explore the innovative projects and exceptional work created by our students across mechanical design, programming, and technology courses.
+                    </p>
+                    <a href="projects.html" class="btn btn-primary">View All Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="background-gears-section">
+            <div class="bg-gear bg-gear-9"><i class="fas fa-cog"></i></div>
+            <div class="bg-gear bg-gear-10"><i class="fas fa-cog"></i></div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="section-badge">About Us</span>
+                    <h2 class="section-title">Leading Tech Education Institute</h2>
+                    <p class="about-description">
+                        Learncurve is at the forefront of computer education and design training. We combine traditional teaching methods with cutting-edge technology to provide an unparalleled learning experience.
+                    </p>
+                    <p class="about-description">
+                        Our mission is to empower students with practical skills and theoretical knowledge, preparing them for successful careers in technology, design, and programming.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>Certified Programs</h4>
+                                <p>Industry-recognized certifications</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Expert Faculty</h4>
+                                <p>Experienced industry professionals</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-laptop-code"></i>
+                            <div>
+                                <h4>Hands-on Training</h4>
+                                <p>Practical project-based learning</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-briefcase"></i>
+                            <div>
+                                <h4>Career Support</h4>
+                                <p>Job placement assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-container">
+                        <div class="mechanical-element element-1">
+                            <div class="gear gear-1">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="gear gear-2">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="gear gear-3">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Get in Touch</span>
+                <h2 class="section-title">Start Your Learning Journey</h2>
+                <p class="section-description">Ready to transform your career? Contact us today!</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Visit Us</h4>
+                        <p>Learncurve<br>Near Old Bus Stand, Opp. Hotel PAMS<br>Mayiladuthurai - 609001</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p>6385620298</p>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Select Course Interest</option>
+                            <option value="beginner">Beginner Courses</option>
+                            <option value="mechanical">Mechanical Design</option>
+                            <option value="programming">IT Programming</option>
+                        </select>
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-text">Learncurve</span>
+                        <span class="logo-accent">.</span>
+                    </div>
+                    <p>Empowering the next generation of tech professionals through innovative education and design excellence.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Courses</h4>
+                    <ul>
+                        <li><a href="#">Beginner Courses</a></li>
+                        <li><a href="#">Mechanical Design</a></li>
+                        <li><a href="#">IT Programming</a></li>
+                        <li><a href="#">All Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on new courses and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Learncurve Computer Education & Design Institute. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

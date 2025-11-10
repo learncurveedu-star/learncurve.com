@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Learncurve Computer Education & Design Institute</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .projects-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+        }
+        .projects-page-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .projects-page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .projects-page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .projects-gallery {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .project-category {
+            margin-bottom: 5rem;
+        }
+        .project-category h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+        }
+        .project-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 107, 53, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-orange);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23111" width="400" height="300"/><path fill="%23ff6b35" opacity="0.1" d="M0 0h400v300H0z"/><circle fill="%23ff6b35" opacity="0.1" cx="200" cy="150" r="100"/></svg>') center/cover;
+        }
+        .project-image i {
+            position: relative;
+            z-index: 1;
+        }
+        .project-info {
+            padding: 2rem;
+        }
+        .project-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .project-info p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .project-tag {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary-orange);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: gap 0.3s;
+        }
+        .back-link:hover {
+            gap: 1rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+        }
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--text-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-close:hover {
+            color: var(--primary-orange);
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">Learncurve</span>
+                    <span class="logo-accent">.</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="projects-page">
+        <div class="projects-page-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <h1>Student Projects</h1>
+            <p>Showcasing innovative work and achievements from our talented students</p>
+        </div>
+
+        <div class="projects-gallery">
+            <!-- Mechanical Design Projects -->
+            <div class="project-category">
+                <h2><i class="fas fa-cogs"></i> Mechanical Design Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card" onclick="openModal('project1')">
+                        <div class="project-image">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>3D Printed Gear System</h3>
+                            <p>Advanced mechanical gear assembly designed and 3D printed by students.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">SolidWorks</span>
+                                <span class="project-tag">3D Printing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project2')">
+                        <div class="project-image">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Industrial Machine Design</h3>
+                            <p>Complete design and technical drawings for industrial machinery.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">AutoCAD</span>
+                                <span class="project-tag">Mechanical Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project3')">
+                        <div class="project-image">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Automotive Component Design</h3>
+                            <p>Innovative automotive parts designed using CAD software.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">SolidWorks</span>
+                                <span class="project-tag">Product Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project4')">
+                        <div class="project-image">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Robotic Arm Assembly</h3>
+                            <p>Fully functional robotic arm with detailed assembly drawings.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">3D Modeling</span>
+                                <span class="project-tag">Robotics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project5')">
+                        <div class="project-image">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Product Prototyping</h3>
+                            <p>Complete product design from concept to 3D prototype.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Prototyping</span>
+                                <span class="project-tag">3D Rendering</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project6')">
+                        <div class="project-image">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Mechanical System Analysis</h3>
+                            <p>Comprehensive analysis and optimization of mechanical systems.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Engineering</span>
+                                <span class="project-tag">Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programming Projects -->
+            <div class="project-category">
+                <h2><i class="fas fa-code"></i> Programming Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card" onclick="openModal('project7')">
+                        <div class="project-image">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>E-Commerce Website</h3>
+                            <p>Full-featured e-commerce platform with payment integration.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Web Development</span>
+                                <span class="project-tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project8')">
+                        <div class="project-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Mobile Application</h3>
+                            <p>Cross-platform mobile app for task management.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Mobile Dev</span>
+                                <span class="project-tag">React Native</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project9')">
+                        <div class="project-image">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Database Management System</h3>
+                            <p>Enterprise-level database system with admin panel.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Database</span>
+                                <span class="project-tag">SQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project10')">
+                        <div class="project-image">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>AI Chatbot</h3>
+                            <p>Intelligent chatbot using Python and machine learning.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">AI/ML</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project11')">
+                        <div class="project-image">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Game Development</h3>
+                            <p>2D platform game developed using Unity engine.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Game Dev</span>
+                                <span class="project-tag">Unity</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" onclick="openModal('project12')">
+                        <div class="project-image">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="project-info">
+                            <h3>Data Analytics Dashboard</h3>
+                            <p>Interactive dashboard for data visualization and analysis.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Data Science</span>
+                                <span class="project-tag">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for project images -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="project-image" style="height: 500px; border-radius: 10px;">
+                <i class="fas fa-image" style="font-size: 5rem;"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(projectId) {
+            document.getElementById('projectModal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

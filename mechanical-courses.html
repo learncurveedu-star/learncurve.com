@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Design Courses - Learncurve Computer Education & Design Institute</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .courses-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+        }
+        .courses-page-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .courses-page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .courses-page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .courses-detailed {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .course-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .course-item:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+        .course-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .course-item p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .course-item .course-duration {
+            color: var(--primary-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: gap 0.3s;
+        }
+        .back-link:hover {
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">Learncurve</span>
+                    <span class="logo-accent">.</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="courses-page">
+        <div class="courses-page-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <h1><i class="fas fa-cogs"></i> Mechanical Design Courses</h1>
+            <p>Master CAD software, 3D modeling, engineering principles, and bring your mechanical designs to life</p>
+        </div>
+
+        <div class="courses-detailed">
+            <div class="courses-list">
+                <div class="course-item">
+                    <h3>AutoCAD Essentials</h3>
+                    <p>Master 2D and 3D drafting and modeling using AutoCAD software. Learn industry-standard techniques.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> 2D Drafting</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> 3D Modeling</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Technical Drawings</li>
+                    </ul>
+                </div>
+                <div class="course-item">
+                    <h3>SolidWorks</h3>
+                    <p>Advanced 3D modeling, assembly design, and engineering drawings. Professional-level training.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 60 hrs</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Part Modeling</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Assembly Design</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Engineering Drawings</li>
+                    </ul>
+                </div>
+                <div class="course-item">
+                    <h3>Creo</h3>
+                    <p>Create realistic 3D models and stunning visualizations using industry-standard Creo software.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 60 hrs</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> 3D Modeling</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Material & Lighting</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Rendering Techniques</li>
+                    </ul>
+                </div>
+                <div class="course-item">
+                    <h3>CATIA</h3>
+                    <p>Master CATIA software for advanced product design, surface modeling, and engineering analysis.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 60 hrs</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Surface Modeling</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Assembly Design</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Engineering Analysis</li>
+                    </ul>
+                </div>
+                <div class="course-item">
+                    <h3>ANSYS</h3>
+                    <p>Learn finite element analysis (FEA) and computational fluid dynamics (CFD) using ANSYS software.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 60 hrs</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Finite Element Analysis</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> CFD Analysis</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Structural Analysis</li>
+                    </ul>
+                </div>
+                <div class="course-item">
+                    <h3>CNC Programming</h3>
+                    <p>Learn CNC machining, G-code programming, and manufacturing processes. Hands-on training.</p>
+                    <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> G-code Programming</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> CNC Machining</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Manufacturing Processes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

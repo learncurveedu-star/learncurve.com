@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Learncurve Computer Education & Design Institute</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .courses-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+        }
+        .courses-page-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .courses-page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .courses-page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .courses-detailed {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .course-category {
+            margin-bottom: 5rem;
+        }
+        .course-category h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .course-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .course-item:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+        .course-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .course-item p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .course-item .course-duration {
+            color: var(--primary-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: gap 0.3s;
+        }
+        .back-link:hover {
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">Learncurve</span>
+                    <span class="logo-accent">.</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="courses-page">
+        <div class="courses-page-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <h1>Our Courses</h1>
+            <p>Comprehensive programs designed to shape your future in technology and design</p>
+        </div>
+
+        <div class="courses-detailed">
+            <!-- Beginner Courses -->
+            <div class="course-category">
+                <h2><i class="fas fa-seedling"></i> Beginner Courses</h2>
+                <div class="courses-list">
+                    <div class="course-item">
+                        <h3>Computer Fundamentals</h3>
+                        <p>Learn the basics of computer systems, hardware, software, and operating systems.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 4 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Basic Programming</h3>
+                        <p>Introduction to programming concepts, algorithms, and problem-solving techniques.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 6 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Introduction to Design</h3>
+                        <p>Fundamentals of design principles, color theory, and visual communication.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 5 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Digital Literacy</h3>
+                        <p>Essential digital skills including office applications, internet, and email.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 3 Weeks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mechanical Design Courses -->
+            <div class="course-category">
+                <h2><i class="fas fa-cogs"></i> Mechanical Design Courses</h2>
+                <div class="courses-list">
+                    <div class="course-item">
+                        <h3>AutoCAD Essentials</h3>
+                        <p>Master 2D and 3D drafting and modeling using AutoCAD software.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>SolidWorks Mastery</h3>
+                        <p>Advanced 3D modeling, assembly design, and engineering drawings.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 10 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>3D Modeling & Rendering</h3>
+                        <p>Create realistic 3D models and stunning visualizations using industry-standard tools.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Product Design</h3>
+                        <p>Design thinking, prototyping, and bringing product concepts to life.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 12 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Technical Drawing</h3>
+                        <p>Engineering drawings, blueprints, and technical documentation.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 6 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>CNC Programming</h3>
+                        <p>Learn CNC machining, G-code programming, and manufacturing processes.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IT Programming Courses -->
+            <div class="course-category">
+                <h2><i class="fas fa-code"></i> IT Programming Courses</h2>
+                <div class="courses-list">
+                    <div class="course-item">
+                        <h3>Web Development</h3>
+                        <p>Full-stack web development using HTML, CSS, JavaScript, and modern frameworks.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 16 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Python Programming</h3>
+                        <p>Learn Python from basics to advanced concepts including data science and automation.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 12 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Java Development</h3>
+                        <p>Object-oriented programming, Java frameworks, and enterprise applications.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 14 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Database Management</h3>
+                        <p>SQL, database design, and management using MySQL, PostgreSQL, and MongoDB.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 8 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Software Engineering</h3>
+                        <p>Software development lifecycle, agile methodologies, and best practices.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 12 Weeks</div>
+                    </div>
+                    <div class="course-item">
+                        <h3>Mobile App Development</h3>
+                        <p>Build mobile applications for iOS and Android platforms.</p>
+                        <div class="course-duration"><i class="fas fa-clock"></i> 14 Weeks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
